@@ -2,7 +2,7 @@ spring:
   cloud:
     vault:
       # Vault 서버 설정
-      host: ${VAULT_HOST:127.0.0.1}
+      host: ${VAULT_HOST:localhost}
       port: ${VAULT_PORT:8200}
       scheme: http
       authentication: TOKEN

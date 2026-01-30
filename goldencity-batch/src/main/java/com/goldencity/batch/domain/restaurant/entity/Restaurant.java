@@ -10,12 +10,12 @@ import java.math.BigDecimal;
 // Lombok 사용으로 코드 간결화
 @Entity
 @Table(
-        name = "restaurants",
+        name = "RESTAURANTS", // 대문자로
         indexes = {
-                @Index(name = "idx_restaurant_name", columnList = "name"),
-                @Index(name = "idx_restaurant_type", columnList = "restaurant_type"),
-                @Index(name = "idx_menu_type", columnList = "menu_type"),
-                @Index(name = "idx_hotplace_type", columnList = "hotplace_type")
+                @Index(name = "IDX_RESTAURANT_NAME", columnList = "NAME"),
+                @Index(name = "IDX_RESTAURANT_TYPE", columnList = "RESTAURANT_TYPE"),
+                @Index(name = "IDX_MENU_TYPE", columnList = "MENU_TYPE"),
+                @Index(name = "IDX_HOTPLACE_TYPE", columnList = "HOTPLACE_TYPE")
         }
 )
 @Getter
@@ -66,11 +66,11 @@ public class Restaurant extends BaseEntity {
     private BigDecimal longitude;
 
     // 요약 정보 (영업시간, 대표메뉴 등)
-    @Column(columnDefinition = "TEXT")
+    @Lob
     private String summary;
 
     // 상세 설명
-    @Column(columnDefinition = "TEXT")
+    @Lob
     private String content;
 
     // 홈페이지 URL

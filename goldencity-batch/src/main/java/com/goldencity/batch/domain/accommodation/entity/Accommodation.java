@@ -9,10 +9,10 @@ import java.math.BigDecimal;
 // 숙박 정보 Entity
 @Entity
 @Table(
-        name = "accommodations",
+        name = "ACCOMMODATIONS", // 대문자로
         indexes = {
-                @Index(name = "idx_accommodation_name", columnList = "name"),
-                @Index(name = "idx_accommodation_type", columnList = "accommodation_type")
+                @Index(name = "IDX_ACCOMMODATION_NAME", columnList = "NAME"),
+                @Index(name = "IDX_ACCOMMODATION_TYPE", columnList = "ACCOMMODATION_TYPE")
         }
 )
 @Getter
@@ -53,11 +53,11 @@ public class Accommodation extends BaseEntity {
     private BigDecimal longitude;
 
     // 요약 정보 (객실수, 입실/퇴실시간, 편의시설 등)
-    @Column(columnDefinition = "TEXT")
+    @Lob
     private String summary;
 
     // 상세 설명
-    @Column(columnDefinition = "TEXT")
+    @Lob
     private String content;
 
     // 홈페이지 URL

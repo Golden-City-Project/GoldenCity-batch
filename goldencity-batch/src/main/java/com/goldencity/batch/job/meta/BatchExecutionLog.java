@@ -40,7 +40,7 @@ public class BatchExecutionLog {
     @Column(name = "record_count")
     private Integer recordCount;
 
-    @Column(columnDefinition = "TEXT")
+    @Lob
     private String errorMessage;
 
     @Column(name = "retry_count")

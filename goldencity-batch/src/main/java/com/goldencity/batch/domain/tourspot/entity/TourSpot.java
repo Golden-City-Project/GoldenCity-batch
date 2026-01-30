@@ -10,10 +10,10 @@ import java.time.LocalTime;
 // Redis 캐싱을 위해 Serializable 구현 (BaseEntity에서 상속)
 @Entity
 @Table(
-        name = "tour_spots",
+        name = "TOUR_SPOTS", // 대문자로
         indexes = {
-                @Index(name = "idx_name", columnList = "name"),
-                @Index(name = "idx_area_code", columnList = "area_code")
+                @Index(name = "IDX_NAME", columnList = "NAME"),
+                @Index(name = "IDX_AREA_CODE", columnList = "AREA_CODE")
         }
 )
 public class TourSpot extends BaseEntity {
@@ -50,7 +50,7 @@ public class TourSpot extends BaseEntity {
     private BigDecimal longitude;
 
     // 상세 설명
-    @Column(columnDefinition = "TEXT")
+    @Lob
     private String content;
 
     // 입장권 판매 시작 시간
