@@ -1,0 +1,125 @@
+spring:
+  application:
+    name: goldencity-batch
+
+  main:
+    allow-bean-definition-overriding: true  # 중복 정의된 빈 허용 (Batch 5 필수)
+
+  profiles:
+    active: vault
+
+  data:
+    redis:
+      # 센티넬 설정
+      sentinel:
+        master: mymaster          # 레디스 센티넬에서 설정한 마스터 이름
+        nodes: # 센티넬 노드 리스트 (보통 3대)
+          - 127.0.0.1:26379
+          - 127.0.0.1:26380
+          - 127.0.0.1:26381
+      # 센티넬을 사용하더라도 비밀번호가 있다면 추가 (없으면 생략)
+      # password: ${REDIS_PASSWORD:}
+      lettuce: # 레디스 클라이언트
+        client-name: "" # 이름 말하면 레디스 버전낮다고 터미널로 쫑알거려서 안말함
+
+  # 메인 DB 설정 (비즈니스 데이터)
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/goldencity?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:1234}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  # JPA 설정
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          batch_size: 100
+        order_inserts: true
+        order_updates: true
+
+  # Spring Batch 설정
+  batch:
+    job:
+      # 서버 시작 시 배치 자동 실행 방지
+      enabled: false
+    jdbc:
+      # 배치 메타 테이블 초기화 방지
+      initialize-schema: always
+
+# 외부 API 설정
+api:
+  gyeongju:
+    # Vault에서 GYEONGJU_API_KEY라는 이름으로 가져옴
+    service-key: ${GYEONGJU_API_KEY}
+    base-url: https://apis.data.go.kr
+#    # Vault에서 못 가져오면 환경변수 GYEONGJU_API_KEY를 참조함
+#    service-key: ${GYEONGJU_API_KEY:default_value_if_needed}
+
+    tourspot:
+      url: /5050000/dstrctsTrrsrtService/getDstrctsTrrsrt
+    restaurant:
+      menu-url: /5050000/menuRstrtService/getMenuRstrt
+      hotplace-url: /5050000/eatHtpService/getEatHtp
+    accommodation:
+      url: /5050000/themaLdgsService/getThemaLdgs
+
+    timeout:
+      connect: 10000
+      read: 30000
+
+# 배치 스케줄 설정
+batch:
+  schedule:
+    tourspot:
+      cron: "0 0 3 ? * SUN"  # 일요일 새벽 3시
+      enabled: true
+    restaurant:
+      cron: "0 10 3 ? * SUN"  # 일요일 새벽 3시 10분
+      enabled: true
+    accommodation:
+      cron: "0 20 3 ? * SUN"  # 일요일 새벽 3시 20분
+      enabled: true
+    heritage:
+      cron: "0 30 3 ? * SUN"  # 일요일 새벽 3시 30분
+      enabled: true
+  retry:
+    max-attempts: 10
+    interval-minutes: 60
+  notification:
+    enabled: true
+    slack-webhook-url: ${SLACK_WEBHOOK_URL:}
+
+# Virtual Thread 설정
+spring.threads.virtual.enabled: true
+
+# 서버 설정
+server:
+  port: 8081
+
+# 로깅
+logging:
+  level:
+    com.goldencity.batch: INFO
+    org.springframework.batch: INFO
+    org.springframework.jdbc: WARN
+
+    io.lettuce.core: DEBUG     # 레디스 클라이언트 상세 로그
+    org.springframework.data.redis: DEBUG
+
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/batch.log
+    max-size: 10MB
+    max-history: 30

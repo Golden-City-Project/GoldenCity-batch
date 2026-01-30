@@ -1,0 +1,30 @@
+spring:
+  cloud:
+    vault:
+      # Vault 서버 설정
+      host: ${VAULT_HOST:127.0.0.1}
+      port: ${VAULT_PORT:8200}
+      scheme: http
+      authentication: TOKEN
+      token: ${VAULT_TOKEN}
+
+      # Vault에서 가져올 설정 경로
+      kv:
+        # 부트 2.4+버전 이후는 vault v2엔진쓸때 무조건 backend-version: 2 설정 따라감.
+        # vault v2 엔진의 경로 이슈 해결을 위해 버전 명시
+        backend-version: 2
+        enabled: true
+        backend: secret
+
+        # 경로 뒤에 /vault가 붙는 것을 방지하기 위한 설정
+
+        # 부트 vault는 secret/{application-name} 경로를 자꾸 찾으려함 그래서 이거 비우고
+        application-name: "" # 여기 비워줘야 중복 경로가 안생김
+        profile-separator: "" # 빈값명시해서 뒤에 -default나 -prod 같은거 안붙이게
+        # 직접 만든 경로인 여기만 바라보게 함.
+        default-context: goldencity-batch
+
+  config:
+    # 매핑 오류를 방지하기 위해 형식을 확실히 함
+    import: vault://secret/goldencity-batch
+#    import: vault://

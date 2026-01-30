@@ -1,0 +1,15 @@
+spring:
+  cloud:
+    vault:
+      host: ${VAULT_HOST:localhost}
+      port: ${VAULT_PORT:8200}
+      scheme: http
+      authentication: TOKEN
+      token: ${VAULT_TOKEN}
+      kv:
+        enabled: true
+        backend: secret
+        default-context: goldencity-batch
+  # 부트 3.x에서는 이 설정이 있어야 우선순위가 보장됩니다.
+  config:
+    import: vault://secret/goldencity-batch
