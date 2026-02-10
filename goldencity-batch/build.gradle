@@ -56,6 +56,8 @@ dependencies {
 	// 오라클 db 드라이버
 	implementation 'com.oracle.database.jdbc:ojdbc11:23.26.0.0.0'
 
+
+
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.springframework.batch:spring-batch-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
